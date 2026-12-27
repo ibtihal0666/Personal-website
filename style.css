@@ -1,0 +1,105 @@
+:root{--ink:#190019;--deep:#2B124C;--mid:#522B5B;--mauve:#854F6C;--pink:#DFB6B2;--cream:#FBE4D8}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1150px;padding:20px;background:var(--ink);color:var(--cream);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+h1,h2,h3{line-height:1.2;margin:.2em 0 .5em}h1{font-size:2.2rem}a{color:inherit}img{max-width:100%}
+.card{background:var(--cream);color:var(--ink);border-radius:22px;padding:24px;margin-bottom:18px;box-shadow:0 8px 24px #19001966;overflow-wrap:anywhere}
+.dark{background:var(--deep);color:var(--cream)}.pink{background:var(--pink)}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:12px 22px}nav div,.links,.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}nav div,.links{justify-content:flex-start}
+nav a,.links a{text-decoration:none;padding:6px 14px;border-radius:99px}.links a{border:1px solid var(--mauve)}nav a.on,nav a:hover{background:var(--mid);color:var(--cream)}
+.brand{display:flex;gap:10px;align-items:center;padding:0}nav .brand:hover{background:none;color:inherit}.brand img{height:42px}
+.bento,.grid{display:grid;gap:18px}.bento{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}.bento .card,.grid .card{margin:0}.wide{grid-column:span 2}
+.bento .card,.grid article{transition:transform .2s}.bento .card:hover,.grid article:hover{transform:translateY(-3px)}
+.chips{display:flex;flex-wrap:wrap;gap:12px;list-style:none;padding:0}.chips li{background:var(--pink);padding:10px 18px;border-radius:99px;font-weight:600}.chips i{font-style:normal;color:var(--mid);margin-right:8px}
+.center{text-align:center}.avatar{width:130px;height:130px;border-radius:50%;object-fit:cover;margin:auto;display:grid;place-items:center;background:var(--mauve)}
+.thumb{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:grid;place-items:center;background:var(--pink)}.zoom{cursor:zoom-in}
+.btn{display:inline-block;background:var(--mid);color:var(--cream);border:0;border-radius:99px;padding:8px 18px;font:inherit;text-decoration:none;cursor:pointer}.btn:hover{background:var(--mauve)}
+label{display:flex;flex-direction:column;gap:4px;margin-bottom:14px;font-weight:600}input,textarea,select{font:inherit;padding:9px;border:1px solid var(--mauve);border-radius:10px;background:var(--cream);color:var(--ink);max-width:100%}
+.pre{white-space:pre-line}.flash{background:var(--pink);color:var(--ink);padding:12px 20px}.read{max-width:760px;margin-inline:auto}pre{background:var(--ink);color:var(--cream);padding:14px;border-radius:12px;overflow:auto}
+footer{text-align:center;padding:20px;color:var(--pink)}dialog{border:0;border-radius:18px;background:var(--deep);max-width:92vw}dialog img{max-height:78vh;display:block}::backdrop{background:#190019dd}
+@media(max-width:900px){.bento{grid-template-columns:1fr 1fr}}@media(max-width:600px){.bento{grid-template-columns:1fr}.wide{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+[contenteditable]{min-height:240px;border:1px solid var(--mauve);border-radius:10px;padding:12px;font-weight:400}
+.read img{display:block;margin:12px 0;border-radius:14px}
+
+/* v2: monospace type, larger logo, skill rows, home photos */
+body{font:500 15px/1.65 "JetBrains Mono","IBM Plex Mono",Consolas,monospace}
+input,textarea,select,button,pre,code{font-family:inherit}
+h1,h2,h3,b,.btn,nav a,.chips li{font-weight:800}
+h1{font-size:1.9rem}
+.brand img{height:80px;max-width:190px;object-fit:contain}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chips li{display:flex;align-items:center;gap:8px;padding:10px 14px;min-width:0}.chips i{margin:0}
+.full{grid-column:1/-1}.travel{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}.travel figure{margin:0}
+@media(max-width:600px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}.travel{grid-template-columns:1fr}}
+
+/* v3: letter icons, larger logo */
+.chips i{flex:none;width:2.2em;text-align:center;font:800 1rem/1 "JetBrains Mono","IBM Plex Mono",Consolas,monospace;color:var(--mid)}
+nav{min-height:160px;padding:14px 24px}
+.brand img{height:130px;width:auto;max-width:min(300px,100%);object-fit:contain}
+@media(max-width:600px){.brand img{height:100px}}
+
+/* v4: transparent header, centered logo, no footer */
+nav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px;min-height:0;padding:8px 0;margin-bottom:22px;background:none;border:0;box-shadow:none}
+nav div:first-child{justify-content:flex-end}nav div:last-child{justify-content:flex-start}
+.brand{justify-content:center}.brand img{height:220px;max-width:min(420px,100%)}
+@media(max-width:900px){nav{grid-template-columns:1fr 1fr;gap:12px}.brand{grid-column:1/-1;grid-row:1}.brand img{height:170px}}
+
+/* v6: medium logo */
+.brand img{height:130px;max-width:min(280px,100%)}
+@media(max-width:900px){.brand img{height:100px}}
+
+/* v7: compact layout, natural photo proportions */
+body{max-width:920px;padding:14px;font-size:14px}
+.card{padding:16px;border-radius:18px;margin-bottom:12px}.bento,.grid{gap:12px}
+h1{font-size:1.5rem}h2{font-size:1.15rem}h3{font-size:1rem}p{margin:.5em 0}
+.chips{gap:8px;margin:8px 0}.chips li{padding:7px 10px;font-size:13px}
+.avatar{width:104px;height:104px}.btn{padding:6px 14px}nav{margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;list-style:none;padding:0;margin:4px 0}.tags li{background:var(--pink);border-radius:99px;padding:2px 9px;font-size:12px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));align-items:start}
+.grid .thumb{height:auto;aspect-ratio:auto;object-fit:contain}.grid div.thumb{aspect-ratio:4/3}
+.travel{align-items:end}.travel .thumb{aspect-ratio:auto;height:230px;object-fit:contain;background:none}
+dialog img{max-width:100%;width:auto;height:auto}
+
+/* v8: home layout, plain contact text, compact gallery */
+.bento{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:1fr 1fr}
+.bento .card{min-width:0}.skills{grid-area:1/1/2/5}.about{grid-area:2/1/3/5}.con{grid-area:3/1/4/3}.cvc{grid-area:3/3/4/5}
+.me{grid-area:1/5/4/7;display:flex;flex-direction:column;justify-content:center}
+.contacts{font-size:12px;overflow-wrap:anywhere}.contacts a{text-decoration:underline}
+.shot{margin:0;padding:8px;text-align:center}figcaption{font-size:12px;margin-top:4px}
+.grid:has(.shot){grid-template-columns:repeat(auto-fill,minmax(165px,1fr))}
+@media(max-width:600px){.bento{grid-template-rows:none}.skills,.about,.con,.cvc,.me{grid-area:auto/1/auto/-1}}
+
+/* v9: profile card spans Skills + About only */
+@media(min-width:601px){.me{grid-area:1/5/3/7}}
+.me{justify-content:center;align-items:center;gap:10px}
+.me .avatar{width:210px;height:210px;max-width:100%;margin:0;flex:none;aspect-ratio:1}
+.me h2,.me p{margin:0}.me p:empty{display:none}
+
+/* v9: single centered column, horizontal profile card */
+.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;max-width:680px;margin:0 auto}
+.me{grid-area:1/1/2/3;display:grid;grid-template-columns:auto minmax(0,1fr);grid-auto-rows:min-content;column-gap:18px;align-content:center;text-align:left}
+.me .avatar{grid-column:1;grid-row:1/span 3;align-self:center;margin:0;width:88px;height:88px}
+.me h2,.me p{grid-column:2;margin:0}.me p:empty{display:none}
+.skills{grid-area:2/1/3/3}.about{grid-area:3/1/4/3}.con{grid-area:4/1/5/2}.cvc{grid-area:4/2/5/3}.full{grid-area:5/1/6/3}
+.skills h1{margin:0}.skills .chips{margin:8px 0 0}
+@media(max-width:480px){.con,.cvc{grid-area:auto/1/auto/3}}
+
+/* v9: compact profile card */
+.me{grid-area:1/5/2/7}
+.who{display:flex;align-items:center;gap:14px}.who h2,.who p{margin:0}.who p{margin-top:4px}.who>div:last-child{min-width:0}
+.who .avatar{flex:none;width:76px;height:76px;margin:0;font-size:11px;text-align:center}
+@media(max-width:600px){.me{grid-area:auto/1/auto/-1}}
+
+/* v10: stacked home layout, off-white background */
+body{background:#FFF8F3;color:var(--ink)}
+nav a{color:var(--deep)}nav a.on,nav a:hover{background:var(--mid);color:var(--cream)}nav a.brand:hover{background:none}
+.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;max-width:816px;margin-inline:auto}
+.bento .me,.bento .skills,.bento .about,.bento .full{grid-area:auto/1/auto/-1}
+.bento .con{grid-area:auto/1}.bento .cvc{grid-area:auto/2}
+.me{min-height:144px;justify-content:center}
+.who{display:flex;align-items:center;gap:20px}.who h2,.who p{margin:0}
+.who .avatar{width:80px;height:80px}
+@media(max-width:600px){.bento .con,.bento .cvc{grid-area:auto/1/auto/-1}}
+
+/* v11: section order, aligned contact and CV cards */
+.bento .me{order:1}.bento .skills{order:2}.bento .about{order:3}.bento .con{order:4}.bento .cvc{order:5}.bento .full{order:6}
+.bento .con,.bento .cvc{align-self:stretch;margin:0}
