@@ -1,8 +1,8 @@
 window.SITE = {
  "settings": {
-  "site_title": "Ibtihal Noui",
+  "site_title": "The 1371⚡︎hal",
   "name": "Ibtihal Noui",
-  "title": "Computer Science Student",
+  "title": "20 Year Old - Algeria",
   "intro": "",
   "education": "Professional Bachelor's Degree (Licence Professionnelle)\nComputer Science, Third Year\nMohamed Khider University of Biskra",
   "interests": "Agriculture, Pets, Video Games, Movies, Dinosaurs, Documentaries, Politics, Conspiracy Theories, Stories, True Crime, Space, Exact Sciences, Chess",
